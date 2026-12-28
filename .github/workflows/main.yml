@@ -1,4 +1,5 @@
-name: TAWASOL Android APK
+
+name: Build TAWASOL Android APK
 
 on:
   push:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,7 +24,8 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4
+
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses || true
